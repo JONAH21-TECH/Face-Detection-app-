@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Face Detector</title>
+  <meta name="description" content="Take or choose a photo and see what the model detects.">
+  <meta name="theme-color" content="#1F2A5A">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Face Detector">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><span class="brand">Face Detector</span><button id="installBtn" class="install" hidden>Install app</button></header>
+  <main>
+    <h1>Detect from a photo</h1>
+    <p class="lead">Take a photo or choose one. The model finds what it was trained to detect and draws a box around each one.</p>
+
+    <div class="actions">
+      <label class="btn primary" for="camera">Take photo</label>
+      <label class="btn secondary" for="gallery">Choose image</label>
+    </div>
+    <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+    <input id="gallery" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <section id="stage" class="stage" hidden>
+      <canvas id="canvas" aria-label="Photo with detection boxes"></canvas>
+    </section>
+
+    <section id="controls" class="card" hidden>
+      <label for="conf" class="row"><span>Minimum confidence</span><b id="confVal">25%</b></label>
+      <input id="conf" type="range" min="10" max="95" step="5" value="25">
+      <h2 id="summary">Results</h2>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <p class="privacy">Photos are sent to the model service to be analysed and are not stored by this app. Only photograph people who agree to it.</p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
