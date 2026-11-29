@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Face Detector</title>
+  <meta name="description" content="Detects a face on your phone, from a photo or the live camera. Nothing is uploaded.">
+  <meta name="theme-color" content="#1F2A5A">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Face Detector">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><span class="brand">Face Detector</span><button id="installBtn" class="install" hidden>Install app</button></header>
+  <main>
+    <h1>Find the face</h1>
+    <p class="lead">A YOLO26 model that runs on your phone. Take a photo or use the live camera. Nothing is uploaded.</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabPhoto" aria-selected="true">Photo</button>
+      <button role="tab" id="tabLive" aria-selected="false">Live camera</button>
+    </div>
+
+    <section id="photoPane">
+      <div class="actions">
+        <label class="btn primary" for="camera">Take photo</label>
+        <label class="btn secondary" for="gallery">Choose image</label>
+      </div>
+      <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+      <input id="gallery" type="file" accept="image/*" hidden>
+    </section>
+
+    <section id="livePane" hidden>
+      <div class="actions">
+        <button class="btn primary" id="liveToggle" type="button">Start camera</button>
+        <button class="btn secondary" id="flip" type="button" disabled>Switch camera</button>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <section id="stage" class="stage" hidden>
+      <div id="frame" class="frame">
+        <video id="video" playsinline muted hidden></video>
+        <canvas id="canvas" aria-label="Image with detection boxes"></canvas>
+      </div>
+      <p id="perf" class="perf" hidden></p>
+    </section>
+
+    <section id="controls" class="card" hidden>
+      <label for="conf" class="row"><span>Minimum confidence</span><b id="confVal">50%</b></label>
+      <input id="conf" type="range" min="10" max="95" step="5" value="50">
+      <h2 id="summary">Results</h2>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <p id="modelStatus" class="privacy">The model (about 10 MB) loads the first time you analyse something, then works offline.</p>
+    <p class="privacy">Everything runs on your device. Photos and camera frames are not uploaded or stored. Only photograph people who agree to it.</p>
+  </main>
+  <script src="/vendor/ort.wasm.min.js"></script>
+  <script src="/detect.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
